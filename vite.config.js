@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/React-Gw/',
+  base: '/Portofolio-v2/',
   plugins: [
     react(),
     tailwindcss(),
