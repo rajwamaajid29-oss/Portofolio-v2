@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&display=swap");
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* biar gak ketutup navbar */
+section {
+  scroll-margin-top: 80px;
+}
+* {
+  cursor: none;
+}
+
+.ss { font-family: "Hanken Grotesk", sans-serif; }
+.ss h1, .ss h2, .ss h3 { font-family: "Instrument Serif", serif; }
+
+.lift { transition: transform .3s, background-color .3s, color .3s, border-color .3s; }
+.lift:hover { transform: translateY(-3px); }
+.marquee { animation: slide 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+@theme {
+  --color-ink: #0b0b0b;
+  --color-card: #151515;
+  --color-accent: #ffb900;
+  --color-slate-100: #f2f0ec;
+  --color-slate-200: #e4e2de;
+  --color-slate-300: #cbc8c2;
+  --color-slate-400: #9b978f;
+  --color-slate-500: #7c7871;
+}
+html.light {
+  --color-ink: #f6f5f2;
+  --color-card: #ffffff;
+  --color-accent: #94600a;
+  --color-white: #000000;
+  --color-slate-100: #111111;
+  --color-slate-200: #1c1c1c;
+  --color-slate-300: #333333;
+  --color-slate-400: #55524d;
+  --color-slate-500: #6b6760;
+}
+body { background: var(--color-ink); }
+section, nav, .spot { transition: background-color .4s, color .4s, border-color .3s, transform .3s; }
+.spot { position: relative; }
+.spot::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(260px at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--color-accent) 6%, transparent), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.spot:hover::after { opacity: 1; }
+.map { filter: grayscale(1) invert(0.9); }
+html.light .map { filter: grayscale(1); }
+
+/* ---- poles section (header & navbar tidak diubah) ---- */
+#about, #projects, #contact { background: var(--color-band); }
+:root { --color-band: #111111; }
+html.light {
+  --color-ink: #f7f8fa;
+  --color-band: #eceef2;
+  --color-card: #ffffff;
+  --color-accent: #a86400;
+  --color-slate-100: #14161a;
+  --color-slate-200: #22252b;
+  --color-slate-300: #373b43;
+  --color-slate-400: #555a64;
+  --color-slate-500: #6a6f79;
+}
+html.light .bg-accent { background-color: #ffb900; color: #14161a; }
+html.light .spot { border-color: #e1e4ea; box-shadow: 0 1px 2px #14161a0a, 0 12px 32px -12px #14161a1f; }
+.spot:hover { border-color: color-mix(in srgb, var(--color-accent) 25%, transparent); }
+.ss:not(#home) h2::after {
+  content: ""; display: block; width: 3.5rem; height: 3px; margin-top: 1rem;
+  border-radius: 9px; background: #ffb900; transition: width .5s;
+}
+.ss:not(#home):hover h2::after { width: 7rem; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spot { animation: rise both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+html.light #skills li svg { filter: brightness(.72) saturate(1.3); }
+
+/* ---- finishing: tipografi, jarak, dan detail (warna tetap) ---- */
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 4rem; }
+#home { font-family: "Hanken Grotesk", sans-serif; }
+#home h1 { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.015em; }
+.ss:not(#home) { padding-block: clamp(5rem, 9vw, 8rem); }
+.ss h2 { font-size: clamp(2.75rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.ss p { text-wrap: pretty; }
+.ss:not(#home) h2::after { width: 2.5rem; height: 2px; margin-top: 1.25rem; }
+.ss:not(#home):hover h2::after { width: 6rem; }
+#projects .spot, #skills .spot { border-radius: 1.25rem; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .lift:hover { transform: none; } }
+
+/* ---- hover lebih terasa, garis tetap 1px ---- */
+.lift:hover { transform: translateY(-6px); }
+.spot::after { background: radial-gradient(320px at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--color-accent) 6%, transparent), transparent); }
+.spot:hover { border-color: color-mix(in srgb, var(--color-accent) 22%, transparent); box-shadow: none; }
+#skills li > span:hover { border-color: var(--color-accent); transform: translateY(-4px) scale(1.04); }
+#skills li svg { transition: transform .3s; }
+#skills li > span:hover svg { transform: rotate(-8deg) scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .lift:hover, #skills li > span:hover, #skills li > span:hover svg { transform: none; } }
+/* kartu framer-motion punya transform inline, jadi perlu !important */
+.spot.lift:hover { transform: translateY(-6px) !important; }
+@media (prefers-reduced-motion: reduce) { .spot.lift:hover { transform: none !important; } }
