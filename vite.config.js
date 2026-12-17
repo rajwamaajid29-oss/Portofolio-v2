@@ -3,8 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/Portofolio-v2/',
-  plugins: [
+  base: process.env.VERCEL ? '/' : '/Portofolio-v2/', plugins: [
     react(),
     tailwindcss(),
   ],
