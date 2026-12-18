@@ -29,7 +29,7 @@ export default function About() {
   const diam = useReducedMotion();
   // Ubah angkanya kalau proyek, sertifikat, atau usia bertambah
   const stats = [
-    [6, "Total proyek", GoRepo],
+    [5, "Total proyek", GoRepo],
     [3, "Total sertifikat", GoVerified],
     [17, "Tahun", GoPerson],
   ];

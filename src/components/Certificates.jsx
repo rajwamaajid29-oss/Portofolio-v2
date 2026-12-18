@@ -49,7 +49,7 @@ export default function Certificates() {
       ],
       image: sertiBackend,
       imageBack: sertiBackendBack,
-      issuer: "Skillage",
+      issuer: "SMK Skill Village Islamic School",
       year: "2025",
     },
     {
@@ -67,7 +67,7 @@ export default function Certificates() {
       ],
       image: sertiDatabase,
       imageBack: sertiDatabaseBack,
-      issuer: "Skillage",
+      issuer: "SMK Skill Village Islamic School",
       year: "2025",
     },
     {
@@ -85,7 +85,7 @@ export default function Certificates() {
       ],
       image: sertiFrontend,
       imageBack: sertiFrontendBack,
-      issuer: "Skillage",
+      issuer: "SMK Skill Village Islamic School",
       year: "2025",
     },
   ];

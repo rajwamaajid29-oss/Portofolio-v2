@@ -1,63 +1,46 @@
 import { motion, AnimatePresence } from "framer-motion";
 
-import webPorto from "../assets/web porto.png";
-import webBaru from "../assets/web baru.png";
+import webAngkatan from "../assets/web angkatan.png";
+import posQrcode from "../assets/pos qrcode.png";
 import webLukis from "../assets/web lukis.png";
-import uxSls from "../assets/ux sls.png";
-import uxTahfidz from "../assets/ux tahfidz.png";
 import bankSampah from "../assets/bank sampah.png";
 
 export default function Projects() {
   const projects = [
     {
-      title: "Web Portfolio",
+      title: "Class Memories Website",
       category: "Web",
-      desc: "Website portfolio pertama saya.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      image: webPorto,
+      desc: "A digital platform designed to preserve junior high school memories, bringing together moments, stories, and memories in one place.",
+      tech: ["HTML", "CSS", "JavaScript", "Firebase"],
+      image: webAngkatan,
       code: "https://rajwamaajid29-oss.github.io/web-Rajwa/",
     },
     {
-      title: "Web Portfolio 2",
+      title: "QR-Based Point of Sale System",
       category: "Web",
-      desc: "Portfolio modern dengan React.",
-      tech: ["React", "Tailwind", "Vite"],
-      image: webBaru,
+      desc: "A web-based POS system that simplifies the ordering process through QR code scanning, digital menus, and efficient order management.",
+      tech: ["Laravel", "React.JS", "MySQL"],
+      image: posQrcode,
       code: "https://rajwamaajid29-oss.github.io/React-Gw/",
     },
     {
-      title: "Art Portfolio & Booking",
+      title: "Art Portfolio & Booking Platform",
       category: "Web",
-      desc: "Website jasa lukis & booking online.",
+      desc: "A portfolio website showcasing artwork and painting services, featuring an online booking system to make customer inquiries and reservations easier.",
       tech: ["HTML", "CSS", "JS"],
       image: webLukis,
       code: "https://rajwamaajid29-oss.github.io/Portfolio-Tiara/",
     },
     {
-      title: "Bank Sampah Digital",
+      title: "Digital Waste Bank Management System",
       category: "Laravel",
-      desc: "Aplikasi manajemen bank sampah.",
+      desc: "A digital waste bank management application designed to streamline waste collection, transaction records, and administrative processes.",
       tech: ["Laravel", "PHP", "MySQL"],
       image: bankSampah,
       code: "https://github.com/ThoriqMuplihFarikhin/trash-bank-1",
     },
-    {
-      title: "UX SLS App",
-      category: "UI/UX",
-      desc: "Prototype aplikasi santri.",
-      tech: ["Figma"],
-      image: uxSls,
-      code: "https://www.figma.com/proto/SrNhaR5qMHzQ2pJBeXy6sO/Skillage-learning-system?node-id=31-3&t=IRiaDybXEeUnvxgp-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=31%3A3",
-    },
-    {
-      title: "UX Tahfidz App",
-      category: "UI/UX",
-      desc: "Design aplikasi tahfidz modern.",
-      tech: ["Figma"],
-      image: uxTahfidz,
-      code: "https://www.figma.com/proto/hpGHMZoCb2BDVgMCLOnnjp/E-Tahfidz?node-id=4-2576&t=6y6k1e36hiEO3dXF-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A2576&show-proto-sidebar=1",
-    },
   ];
+
 
   return (
     <section
