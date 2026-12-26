@@ -11,6 +11,7 @@ import sertiFrontendBack from "../assets/Belakang Serti Frontend.png";
 export default function Certificates() {
   const [selected, setSelected] = useState(null);
   const [side, setSide] = useState(0);
+  const [zoom, setZoom] = useState(false); // tampilan sertifikat layar penuh
   const flip = () => setSide((v) => 1 - v);
   const open = (c) => { setSelected(c); setSide(0); };
 
@@ -19,7 +20,10 @@ export default function Certificates() {
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") {
+        if (zoom) setZoom(false);
+        else setSelected(null);
+      }
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") flip();
     };
     window.addEventListener("keydown", onKey);
@@ -27,7 +31,7 @@ export default function Certificates() {
       document.body.style.overflow = original;
       window.removeEventListener("keydown", onKey);
     };
-  }, [selected]);
+  }, [selected, zoom]);
 
   const certificates = [
     {
@@ -117,7 +121,9 @@ export default function Certificates() {
             className="relative grid lg:grid-cols-[3fr_2fr] w-full max-w-7xl max-h-[92vh] overflow-y-auto rounded-3xl border border-white/10 bg-card">
             <button aria-label="Tutup" onClick={() => setSelected(null)} className="absolute top-5 right-5 w-10 h-10 rounded-full border border-white/10 hover:border-accent bg-card">✕</button>
             <div className="bg-ink p-5 sm:p-7 flex flex-col justify-center">
-              <img src={side ? selected.imageBack : selected.image} alt={selected.title} className="w-full max-h-[65vh] object-contain rounded-xl bg-transparent" />
+              <button type="button" onClick={() => setZoom(true)} aria-label="Lihat sertifikat layar penuh" style={{ outline: "none" }}>
+                <img src={side ? selected.imageBack : selected.image} alt={selected.title} className="w-full max-h-[65vh] object-contain rounded-xl bg-transparent" />
+              </button>
               <div className="mt-6 flex justify-center items-center gap-3">
                 <button aria-label="Sebelumnya" onClick={flip} className="w-10 h-10 rounded-full border border-white/10 hover:border-accent">‹</button>
                 <div className="flex rounded-full border border-white/10 p-1">
@@ -140,6 +146,13 @@ export default function Certificates() {
               </ul>
             </div>
           </div>
+        </div>
+      )}
+
+      {selected && zoom && (
+        <div role="dialog" aria-modal="true" onClick={() => setZoom(false)} className="fixed inset-0 z-[60] flex items-center justify-center bg-black p-3 sm:p-6">
+          <img src={side ? selected.imageBack : selected.image} alt={selected.title} className="w-full h-full object-contain" />
+          <button type="button" aria-label="Tutup gambar" className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/20 bg-card text-slate-100">✕</button>
         </div>
       )}
     </section>
