@@ -10,7 +10,7 @@ import {
   FaBootstrap,
 } from "react-icons/fa";
 
-import { SiMysql, SiPhp, SiFirebase } from "react-icons/si";
+import { SiMysql, SiPhp, SiFirebase, SiSupabase } from "react-icons/si";
 
 export default function Skills() {
   const skills = [
@@ -22,6 +22,7 @@ export default function Skills() {
     { name: "PHP", icon: <SiPhp size={24} className="text-indigo-400" /> },
     { name: "MySQL", icon: <SiMysql size={24} className="text-blue-400" /> },
     { name: "Firebase", icon: <SiFirebase size={24} className="text-amber-400" /> },
+    { name: "Supabase", icon: <SiSupabase size={24} className="text-emerald-400" /> },
     { name: "Figma", icon: <FaFigma size={24} className="text-pink-500" /> },
     { name: "GitHub", icon: <FaGithub size={24} className="text-slate-300" /> },
     { name: "Bootstrap", icon: <FaBootstrap size={24} className="text-purple-400" /> },
@@ -29,8 +30,8 @@ export default function Skills() {
 
   const groups = [
     ["Frontend", "Antarmuka yang rapi dan responsive", ["HTML5", "CSS3", "JavaScript", "React.js", "Bootstrap"]],
-    ["Backend", "Logika aplikasi di sisi server", ["PHP", "Laravel"]],
-    ["Database", "Penyimpanan dan relasi data", ["MySQL", "Firebase"]],
+    ["Backend", "Logika aplikasi di sisi server", ["PHP", "Laravel", "Firebase", "Supabase"]],
+    ["Database", "Penyimpanan dan relasi data", ["MySQL"]],
     ["Tools", "Desain dan kolaborasi", ["Figma", "GitHub"]],
   ];
 

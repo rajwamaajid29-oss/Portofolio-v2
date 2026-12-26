@@ -47,7 +47,10 @@ export default function Home() {
           className="mt-5 text-lg md:text-xl text-slate-400"
         >
           <TypeAnimation
+            className="gold-type"
             sequence={[
+              "Software Engineer",
+              2000,
               "Frontend Developer",
               2000,
               "Backend Developer",
